@@ -1,0 +1,619 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A quadratic transfer for gaps between cube-full integers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{computation}[theorem]{Computation}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\vp}{v_p}
+\newcommand{\J}{\textup{J}}
+\newcommand{\K}{\textup{K}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.3em}A quadratic transfer for gaps\\between cube-full integers}
+\author{AI-assisted working paper for independent review}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The difference of two cube-full numbers can be squared while turning the
+sum into the square endpoint of a mixed gap problem. We track the local
+losses under this operation, including those from the common divisor.
+Conditional on the explicit inequality in Proposition~4 of \cite{J},
+we obtain $c<(2^{43}+1/2)(c-a)^{15.162}$ for cube-full $a<c$.
+A finite computation then gives all five pairs at distance at most ten.
+We prove unconditionally that the quadratic substitution is unique
+under a specified system of ramification costs.
+We also classify an infinite family with power-of-two gaps.
+A second argument under a separate spectral hypothesis uses a rescaled
+Mahler measure to bound the larger endpoint in terms of the radical
+without a relative size restriction. We isolate both external inputs.
+The finite searches do not depend on either input.
+\end{abstract}
+
+\section{Gaps and the external input}
+Call a positive integer $r$-full if $p^r$ divides it for every prime
+divisor $p$. This includes $1$. We study two $3$-full (cube-full)
+integers $a<c$. The case $c-a=1$ is the two-cube-full variant of
+Erd\H os problem 366~\cite{E}. The mixed question asks for a
+$2$-full integer with a $3$-full successor. A negative answer to the
+mixed question would settle the variant.
+
+Recent manuscripts address the mixed question by spectral estimates,
+including \cite{An,J}. In particular, \cite[Corollary~2]{J} already
+gives a conditional exclusion at distance one. Its Theorem~1 gives exponents
+$31.702$ and $32.113$ for general mixed gaps, building on the cover
+method of \cite{H}. Our question is what changes when \emph{both}
+endpoints are cube-full. We use the local weights before they are
+bounded in terms of the mixed gap. The elementary identity
+\[
+                 (x+y)^2-4xy=(y-x)^2
+\]
+doubles the valuation of the reduced gap but also squares the scale
+of the endpoints. A prime occurring once in the gap now costs $44$
+instead of $46$ before taking a square root. This explains the
+numerator $22$ in our exponents. The prime $2$ requires a separate
+normalization.
+
+Write $z_+=\max(0,z)$ and $\rad n=\prod_{p\mid n}p$. The two profiles are
+\[
+\begin{array}{c|cc}
+  & b & \rho\\ \hline
+ \mathrm{A} &88&3-\sqrt{40-72\sqrt{3/11}}\\
+ \mathrm{B} &84&5-\sqrt{140/11}
+\end{array}
+\]
+For coprime positive $U,V$ put $L=|U-V|>0$, $Z=\max(U,V)$.
+For each prime $p$ put $m=\vp(U)$, $n=\vp(V)$ and $\ell=\vp(L)$.
+At most one is positive. Define
+\begin{equation}\label{W}
+ W_p(U,V)=
+ \begin{cases}
+ 16(3-m)_+ & m>0,\\
+ 24(2-n)_+ & n>0,\\
+ (12-\ell)_++(36-\ell)_+ & \ell>0,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+\begin{hypothesis}[\J, {\cite[Proposition 4, (6)]{J}}]\label{hj}
+For each profile and every such ordered pair,
+\[
+       Z\ge 2^b L\quad\Longrightarrow\quad
+       Z<2^b\prod_p p^{W_p(U,V)/\rho}.
+\]
+\end{hypothesis}
+The order matters. The first argument may be smaller. There is no
+fullness assumption on the reduced arguments. The preprint derives
+this estimate using the independent-orders comparison of
+\cite[Theorem 10.2 and Lemma 10.3]{O} and local pivot estimates.
+We take the displayed numerical implication as an external hypothesis.
+We have not independently established the full chain of spectral
+comparisons. Section~\ref{radical} states a separate hypothesis for
+a different application. Neither is needed to check the finite lists.
+
+\section{The quadratic transfer}
+Let $g=\gcd(a,c)$, $x=a/g$, $y=c/g$, $d=c-a$,
+$\delta=\gcd(2,x+y)$ and $R=(y-x)/\delta$. Thus $d=\delta g R$.
+Define
+\[
+ F_p=\begin{cases}
+ 8(3-\vp(xy))_+ & p\mid xy,\ p\ne2,\\
+ (6-t)_++(18-t)_+ & t=\vp(R)>0,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+\begin{lemma}\label{lift}
+The integers $U=4xy/\delta^2$ and $V=((x+y)/\delta)^2$ are coprime,
+$V-U=R^2$ and $W_p(U,V)=2F_p$.
+\end{lemma}
+\begin{proof}
+Since $(x,y)=1$, $xy$ is coprime to both $x+y$ and $y-x$.
+For odd $x,y$ we have $\delta=2$ and $U=xy$. Otherwise $\delta=1$,
+$x+y$ is odd and $8\mid 4xy$. Thus $(U,V)=1$ and the prime $2$
+never incurs a loss on $U$. The difference follows by expansion.
+The square $V$ has no loss. For odd primes dividing $U$ the valuation
+is $\vp(xy)$, and the gap has valuation $2\vp(R)$. Substitution in
+\eqref{W} gives the assertion.
+\end{proof}
+
+\begin{theorem}\label{main}
+Assume \J. For cube-full $a<c$ and either profile,
+\begin{equation}\label{transfer}
+ a+c<2^{b/2}\max\left\{d,\ \delta g\prod_p p^{F_p/\rho}\right\}.
+\end{equation}
+In particular, with $E=22/\rho$,
+\begin{equation}\label{unif}
+ c<\frac d2+2^{b/2-1}\delta(d/\delta)^E
+ \le (2^{b/2-1}+1/2)d^E .
+\end{equation}
+One may take $E<15.162$ in profile A and $E<15.359$ in B.
+\end{theorem}
+\begin{proof}
+If $V<2^b R^2$, taking square roots and multiplying by $\delta g$
+gives the first term of \eqref{transfer}. Otherwise use \J\ and
+Lemma~\ref{lift} for the second term. To bound it, a positive loss
+from $xy$ requires $p\mid g$, since the original endpoints were
+cube-full. At such a prime $h=\vp(g)\ge3$ and $F_p\le16$.
+At a prime of $R$ we have $F_p\le22$. The two types of loss have
+disjoint support, even though $g$ and $R$ may share primes. Thus
+\[
+ g\prod_p p^{F_p/\rho}
+ \le g^{1+16/(3\rho)}(\rad R)^E\le(gR)^E,
+\]
+since $1+16/(3\rho)<E$. Also $\delta(gR)^E\ge d$. Use
+$2c=a+c+d$ to conclude. The numerical comparisons follow by squaring
+positive quantities or by the rational intervals of Section~\ref{repro}.
+\end{proof}
+For example $(a,c)=(27,81)$ gives $(x,y)=(1,3)$ and $U=3$.
+Applying a theorem requiring a cube-full first argument directly
+to $U$ would miss this loss.
+
+\begin{corollary}\label{full}
+Assume \J. If $g=1$ and $R$ is $8$-full, then $a+c<2^{42}d$.
+\end{corollary}
+\begin{proof}
+There is no endpoint loss. For $t\ge8$ the gap loss is at most
+$10<8\rho_{\rm B}\le t\rho_{\rm B}$. Thus the product in
+\eqref{transfer} is at most $R$, also when $R=1$.
+\end{proof}
+
+
+\section{Finite lists and their consequences}
+We state the finite results first. Section~\ref{repro} gives algorithms,
+counts, and checks. All upper limits are inclusive.
+\begin{computation}\label{comp}
+Among cube-full $a<c\le2^{80}$ with $c-a\le10$ the complete list is
+\begin{equation}\label{list}
+ (1,8),\qquad(8,16),\qquad(27,32),\qquad(125,128),\qquad(2187,2197).
+\end{equation}
+Among cube-full $a<c\le2^{87}$ with $c-a=7$ the only pair is $(1,8)$.
+\end{computation}
+Apart from $1$, the endpoints are the prime powers
+$2^3$, $2^4$, $3^3$, $2^5$, $5^3$, $2^7$, $3^7$ and $13^3$.
+These pairs occur in the larger finite table of \cite{G}. We use
+our own computations to pass from explicit cutoffs to the list.
+
+\begin{theorem}\label{small}
+Assuming \J\ for profile B, \eqref{list} is the complete list of
+cube-full pairs at distance at most ten, without a height restriction.
+The minimum distance is three, attained only by $(125,128)$.
+\end{theorem}
+\begin{proof}
+The common divisor $g$ is cube-full and divides $d$. For $d\le10$
+the only possibility with $g>1$ is $d=g=8$. Then $R=\delta=1$
+and no odd prime can be deficient, giving $c<4+2^{44}$.
+
+For $g=1$ we have $\delta=1$ for odd $d$ and $\delta=2$ for even
+$d$. There is no endpoint cost. Except at $d=7$, $\rad R\le5$,
+including $R=9$ when $d=9$. Hence by \eqref{transfer},
+\[
+ c<5+2^{42}5^{77/5}<2^{79}.
+\]
+Here $22/\rho_{\rm B}<77/5$ and $d\le10$ is absorbed by
+$2\cdot5^{77/5}$. For $d=7$, $\delta=1$ gives
+$c<4+2^{41}7^{77/5}<2^{85}$. Both numerical comparisons may be
+checked by moving the additive constant to the right and taking
+fifth powers. Computation~\ref{comp} now suffices.
+\end{proof}
+
+\paragraph{Distance one alone.}
+If $n,n+1$ are cube-full, $4n(n+1)$ is cube-full and
+$(2n+1)^2=4n(n+1)+1$ is powerful. Hypothesis~\J\ gives
+$(2n+1)^2<2^{84}$, hence $n+1\le2^{41}$. A separate ordered
+enumeration through $2^{41}$ contains $53\,914$ numbers and
+no consecutive pair. The argument includes $n=1$, for which
+$2$ already fails the definition.
+
+\begin{computation}\label{dy}
+There are no two odd cube-full numbers up to $2^{80}$ whose
+difference is $2^j$ for $1\le j\le38$. Among consecutive positive
+integers up to $2^{41}$ whose \emph{odd parts} are both cube-full,
+the only pair is $(1,2)$.
+\end{computation}
+\begin{theorem}\label{powers}
+Assume \J\ for profile B. Suppose $a<c$ are cube-full and
+$c-a=2^k$ for an integer $k\ge0$. Write $i=\min(v_2(a),v_2(c))$.
+If $k-i\le38$, then $(a,c)=(2^k,2^{k+1})$ with $k\ge3$.
+Conversely, every such pair qualifies. In particular the classification
+holds for \emph{all} $k$ when the endpoint valuations differ.
+\end{theorem}
+\begin{proof}
+We have $g=2^i$, so the odd parts of $x,y$ are cube-full.
+Put $j=k-i$. If $j=0$, the reduced endpoints are consecutive and
+all $F_p$ vanish. Equation~\eqref{transfer} divided by $g$ gives
+$x+y<2^{42}$, so $y\le2^{41}$. Computation~\ref{dy} gives
+$(x,y)=(1,2)$. Fullness excludes $i=1,2$ and excludes $i=0$
+because $2$ is not cube-full.
+
+If $1\le j\le38$, both reduced endpoints are odd and cube-full.
+Then $\delta=2$ and $R=2^{j-1}$. The only possible loss is at $2$,
+of size at most $22$. Consequently
+\[
+ x+y<2^{42}\max\{2^j,\,2^{1+22/\rho_{\rm B}}\}\le2^{80},
+\]
+contradicting Computation~\ref{dy}. Distinct valuations force $i=k$
+by the ultrametric equality. The converse follows by inspection.
+\end{proof}
+
+
+\section{A radical bound without a separation condition}\label{radical}
+Hypothesis~\J\ requires a small relative gap for its product bound. We now examine the height argument before its estimate
+at infinity. The larger integer will be cube-full and the smaller need
+only be powerful. The order is important because the finite-place gain
+involves the logarithm of the first argument.
+
+For coprime $A>B>0$ put $C=A-B$ and
+\[
+ P(T)=C(T-1)(T-9)^3+64AT^3,\qquad T=u^{12}.
+\]
+Let $T_1,\ldots,T_4$ be its roots counted with multiplicity. Define
+\[
+ \mathcal H(P)=\log C+6\sum_{i=1}^4\log(1+|T_i|^{1/6}),\qquad
+ D=\sum_p W_p(A,B)\log p .
+\]
+All logarithms are natural. The additional input used here is as follows.
+\begin{hypothesis}[\K]\label{hk}
+If $P$ has no unit-circle root, then for each row below there are
+$s\ge s_0$, $\lambda=(s-1)/\rho$ such that
+\begin{equation}\label{global}
+ s\log A-\lambda D
+ \le \mathcal H(P)+48\Phi_0+b_2\log 2+b_3\log 3 .
+\end{equation}
+\[
+\begin{array}{c|rrrr}
+ &s_0&\Phi_0& b_2& b_3\\ \hline
+\mathrm{A}&1.3398756&0.15498&-0.246&7.808\\
+\mathrm{B}&1.3612585&0.14555&-0.194&8.301
+\end{array}
+\]
+\end{hypothesis}
+
+\paragraph{Relationship to the spectral calculation.}
+The source \cite[Lemma~5, (13), (23), \S7]{J} imposes a size
+condition in its fibre argument. Here we need the comparison before
+the archimedean estimate on a wider domain. We give the substitution
+to specify what needs checking.
+The map $-(T-1)(T-9)^3/(64T^3)$ branches only over $0,1,\infty$,
+by logarithmic differentiation and
+\[
+ (T-1)(T-9)^3+64T^3=(T^2+18T-27)^2 .
+\]
+As $A/C>1$, the 48 roots of $P(u^{12})$ are distinct and nonzero.
+For $\zeta=e^{\pi i/6}$ the mark
+$[\zeta-\zeta^{-1}u:u-1]$ is real exactly when $|u|=1$,
+by conjugating the two coordinates. Thus the nonreal condition excludes
+marks rational over $\mathbb Q(\sqrt3)$. The polynomial content
+is $c_0=\gcd(C,64)$ by coprimality.
+
+In the notation of that paper let $S$ be the sum of the normalized
+gains $G_v(u)$ over the fibre and finite places, with weights
+$n_v\log p$. Summing (23) gives the lower bound
+\[
+ s\log A-\lambda D-b_2\log2-b_3\log3\ \le\ S+\log c_0 .
+\]
+Lemma~5 applied to the same local choices and (13) give
+$S+\log c_0\le \mathcal H(P)+48\Phi_0$. Indeed the Mahler contribution
+is $\log C+\sum_i\log^+|T_i|$, and each $T_i$ supplies twelve
+equal norm corrections, totalling
+$6\log(1+\min(|T_i|,|T_i|^{-1})^{1/6})$. Adding these yields
+$\mathcal H(P)$. The rows come from \cite[\S7]{J}.
+Hypothesis~\K\ retains precisely the combined comparison. We do
+not infer it by dropping the antecedent in \J.
+
+\begin{lemma}\label{circle}
+If $P$ has a unit-circle root, then $(A,C)$ equals $(125,4)$ or
+$(125,27)$. For all $A>B>0$ we have
+\[
+ \mathcal H(P)\le\log A+\tfrac12\log N+24\log(1+\sqrt[3]{2}),
+ \qquad N=1+9^2+(270/16)^2+(972/64)^2+(729/256)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $T=e^{i\theta}$ set $z=\cos\theta$. The imaginary part of
+$T-28+270/T-972/T^2+729/T^3=-64A/C$ is
+$\sin\theta(460+1944z-2916z^2)$. The possibilities
+$z=1,-1,23/27,-5/27$ give respectively
+$A/C=0,125/4,125/27,-512/27$. Use $A>C$ and $(A,C)=1$.
+
+For $r>0$ use
+\[
+ 6\log(1+|T|^{1/6})\le
+ 6\log(1+r^{1/6})+\log^+(|T|/r).
+\]
+Thus $\mathcal H(P)$ is at most $24\log(1+r^{1/6})$ plus the
+logarithmic Mahler measure of $r^{-4}P(rT)$. On the unit circle
+the mean logarithm of the absolute value is at most half the logarithm
+of the mean squared modulus, by concavity. The latter mean square
+is the sum of squared coefficients by orthogonality. At $r=4$ the
+coefficient vector divided by $A$ depends affinely on $C/A\in[0,1]$.
+Its squared norm is convex with endpoint values $16^2$ and $N>16^2$.
+This proves the bound.
+\end{proof}
+
+\begin{theorem}\label{rad}
+Assume \K. Let $a<c$ be positive with $c$ cube-full and $a$ powerful.
+Put $g=(a,c)$ and $d=c-a$. For the respective profiles take
+$h_{\rm A}=164$ and $h_{\rm B}=155$. Then
+\[
+ c<2^h g\prod_p p^{W_p(c/g,a/g)/\rho}
+ \le 2^h g(\rad d)^{46/\rho}.
+\]
+If $(a,c)=1$ and $d$ is $15$-full, $18$-full or $36$-full, respectively,
+then $c<2^{4661}$, $c<2^{514}$ or $c<2^{155}$, respectively.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{circle} with $A=c/g$, $B=a/g$. The exceptional
+value $A=125$ is harmless. Otherwise \eqref{global} gives
+$\log A\le D/\rho+K_0\log2$ where
+\[
+ K_0=\frac{\tfrac12\log N+24\log(1+\sqrt[3]{2})+
+ 48\Phi_0+b_2\log 2+b_3\log 3}{(s_0-1)\log2}.
+\]
+The two upper bounds are $163.923$ and $154.720$. Every prime with
+positive loss divides $d$ and $W_p\le46$. For coprime endpoints and
+$t$-full $d$, $D\le q_t\log d$ with
+$q_t=((12-t)_++(36-t)_+)/t$ by monotonicity of the ratio.
+Since $d<c$, use $h/(1-q_t/\rho)$ as the exponent of $2$ whenever
+$q_t<\rho$. The three claims use profiles A, B, B respectively.
+\end{proof}
+
+\begin{corollary}
+Under \J\ and \K, any power-of-two gap outside the family in
+Theorem~\ref{powers} has $39\le k-i\le154$ and $c/2^i<2^{155}$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{powers} gives $k-i\ge39$. The reduced endpoints are
+odd, coprime and cube-full. Their gap $2^{k-i}$ is $36$-full, so
+Theorem~\ref{rad} applies to them.
+\end{proof}
+
+
+\section{Rigidity of the substitution}\label{rig}
+We give two unconditional results explaining the choice of the quadratic
+map. In the coordinate $z=x/(x-y)$ the mixed ratio $U/(U-V)$ is
+$f(z)=4z(1-z)$. We ask how much freedom there is to change $f$.
+All fibres in this section are counted over $\mathbb C$.
+
+For a rational function $f$ of degree $N\ge2$ over $\mathbb C$, let
+$e_P$ denote the local degree. Charge the points above $0,1,\infty$
+respectively by
+\[
+ w_0(e)=16(3-e)_+,\quad w_1(e)=24(2-e)_+,\quad
+ w_\infty(e)=(12-e)_++(36-e)_+ .
+\]
+Use zero charge outside the three fibres. At each of the source
+points $0,1$ replace $e$ by $3e$ in the charge, reflecting the minimum
+multiplicity at a cube-full endpoint. Define $L(f)$ to be the sum of
+the resulting charges over all finite source points. Keep the charge
+$w_*(f)$ at infinity separate since it corresponds to the gap.
+
+
+\begin{lemma}\label{costlemma}
+Let $f$ be defined over $\mathbb Q$ and let $a<c$ be coprime
+cube-full integers. Suppose $f(a/(a-c))=U/(U-V)$ with $U,V$
+distinct coprime positive integers. Then, with constants depending
+only on $f$,
+\[
+ \max(U,V)\gg_f c^N,\qquad
+ \prod_p p^{W_p(U,V)}\ll_f c^{L(f)}(c-a)^{w_*(f)} .
+\]
+\end{lemma}
+\begin{proof}
+Represent $f$ by relatively prime integral homogeneous forms $P,Q$
+of degree $N$ in coordinates $(X,Y)$. Evaluate at $(a,a-c)$.
+Up to a common sign, $U,V$ are the values of $P,P-Q$ divided by
+their positive gcd. This gcd divides a fixed nonzero integer.
+Indeed the two coprime forms generate an ideal containing fixed
+nonzero integer multiples of powers of both $X$ and $Y$, by
+dehomogenizing in either chart and using the Euclidean algorithm.
+Use $\gcd(a,a-c)=1$. The maximum absolute value of the two forms
+on $\max(|X|,|Y|)=1$ has positive minimum by compactness. Since
+$\max(a,c-a)\ge c/2$, the first assertion follows.
+
+Factor $P,P-Q,Q$ into primitive irreducible homogeneous forms over
+$\mathbb Z$ and constants. Outside finitely many primes dividing
+constants or pairwise resultants, a prime dividing one of the values
+belongs to just one factor. For a factor of multiplicity $e$ the
+valuation is at least $e$, improved to $3e$ for $X$ and $X-Y$.
+The weights are nonincreasing in positive valuation. The product of
+the primes contributed by a factor of degree $m$ is at most its
+absolute value, which is $O_f(c^m)$. This accounts for $m$ geometric
+points with the same charge. For $Y$ use $|a-c|$ instead. The finite
+exceptional set costs at most the product of its primes to power $46$.
+\end{proof}
+
+\begin{theorem}\label{budget}
+We have $L(f)+w_*(f)\ge 6N+32$.
+For either profile, $L(f)<\rho N$ holds if and only if
+$f(z)=4z(1-z)$.
+\end{theorem}
+\begin{proof}
+Let $n_i$ be the number of distinct points over $i$. By
+Riemann--Hurwitz, $\sum_i(N-n_i)\le2N-2$, so $\sum_i n_i\ge N+2$.
+The three charges are bounded below by $48-16e,48-24e,48-2e$.
+Summing over all three fibres gives at least $48(N+2)-42N$.
+At each of $0,1$ the replacement saves at most $32$ in the zero
+fibre and $24$ in the one fibre. In the pole fibre it saves at most
+$24$, since $w_\infty(e)-w_\infty(3e)$ is piecewise linear with
+breakpoints $4,12,36$ and maximum $24$ at $12$.
+Since $w_*(f)\le46$, this gives $L(f)\ge6N-14$,
+which exceeds $\rho N$ for $N\ge4$.
+
+Suppose $L(f)<\rho N$. For $N=2,3$, every positive charge outside the three source points
+would be at least $16>\rho N$. A pole at $0$ or $1$ would cost
+at least $w_\infty(9)=30$. Thus all poles lie at infinity.
+Away from the two free points all zeros have order at least three
+and all points over one have order at least two. If $r_0,r_1$ count
+the points among $0,1$ over zero and one, respectively, then
+\[
+ N+2\le n_0+n_1+1
+ \le N/3+2r_0/3+N/2+r_1/2+1\le 5N/6+7/3 .
+\]
+This forces $N=2$ and $r_0=2$. Thus $f$ is a constant times
+$z(1-z)$ and its unique point above one is double, giving the
+constant $4$. The converse follows by direct inspection.
+\end{proof}
+
+Take coprime cube-full $a<c$ and a map over $\mathbb Q$ with a pole
+at infinity. As $c/d$ grows, $a/(a-c)$ tends to $-\infty$. Eventually the image
+lies outside $[0,1]$ and $\max(U,V)/|U-V|\ge2^b$.
+Lemma~\ref{costlemma} and \J\ then give
+$c^{\rho N-L(f)}\ll_f d^{w_*(f)}$.
+Theorem~\ref{budget} explains why the quadratic map is singled out
+by the requirement of a positive exponent on the left. For that map
+$L(f)=0$ and $w_*(f)=44$. The theorem concerns this factor-by-factor
+estimate. It leaves room for arguments exploiting higher valuations
+or relations between values of different factors.
+
+\begin{theorem}\label{real}
+Let $f\in\mathbb R(z)$ have degree $N\ge2$, fix infinity, and be finite
+at $0,1$. Off $\{0,1,\infty\}$ suppose the local degrees over
+$0,1,\infty$ are at least $3,2,7$ respectively.
+Then $f(z)=4z(1-z)$.
+\end{theorem}
+\begin{proof}
+With the same count, now $n_\infty\le1+(N-1)/7$. Thus
+$N+2\le5N/6+7/3+(N-1)/7$, giving $N\le8$.
+If a finite pole occurs, $N\ge8$, so equality holds throughout.
+Otherwise the polynomial argument above applies. In degree eight
+the three partitions must be $(3,3,1,1)$, $(2,2,2,2)$ and $(7,1)$.
+Both simple zeros must be real, at the free points.
+
+The unique finite pole is real. Send it to infinity and the simple
+pole to zero by a real change of coordinate. After making the
+polynomials monic the fibre identities read
+\[
+ f=\frac{AB^3}{kt},\qquad AB^3-Q^2=kt,
+ \qquad A=t^2+at+c,\quad B=t^2+bt+e
+\]
+with $kce\ne0$ and $Q$ monic quartic. Apply $t\,d/dt-1$ to the
+second identity. As $(B,Q)=1$, comparison of degrees and leading
+terms gives
+\[
+ 2tQ'-Q=7B^2,\qquad 7Q=tA'B+3tAB'-AB .
+\]
+At zero these imply $c=49e$. Substitute the second identity into
+the first and compare the coefficients of $t^3,t^2$ to obtain
+\[
+ 30a=78b,\qquad 9ab-49b^2+640e=0 .
+\]
+Thus $a=13b/5$, $e=b^2/25$ and $a^2-4c=-27b^2/25<0$,
+contradicting the two real simple zeros.
+\end{proof}
+The degree-eight case is familiar. Scaling to $b=5$ yields
+$(t^2+13t+49)(t^2+5t+1)^3/(1728t)$, the normalized modular
+function in \cite[(3)--(4)]{KM}. Over $\mathbb C$ one can move
+the two simple zeros to $0,1$ and the simple pole to infinity.
+Thus the real condition matters at threshold seven.
+
+
+\section{Finite verification and reproducibility}\label{repro}
+Every cube-full integer has a unique representation
+\[
+                  n=u^3 v^4 w^5,\qquad
+                  v,w\ \text{squarefree},\quad (v,w)=1.
+\]
+For a positive exponent $e\ge3$ subtract $0,4,5$ according as its
+residue modulo $3$ is $0,1,2$. The remainder is a nonnegative
+multiple of three. This proves existence and uniqueness prime by
+prime, with the empty product representing $1$. There is no restriction
+on $(u,vw)$. For a limit $X$ we sieve out square divisors, loop over
+$v^4w^5\le X$ and take every $1\le u\le k$ where
+$k^3v^4w^5\le X<(k+1)^3v^4w^5$. Both bounds are checked as integers.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Test & Limit & Population & Key pairs & Exact pairs\\
+\midrule
+All gaps $1$ to $10$ & $2^{80}$ & $490\,297\,805$ & 16 & 5\\
+Gap $7$ & $2^{87}$ & $2\,481\,002\,840$ & 3 & 1\\
+Odd, gaps $2^1$ to $2^{38}$ & $2^{80}$ & $143\,693\,214$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Filtering and reconstruction.}
+The key is the low unsigned 64-bit word. If $c-a=d$, their keys
+differ by $d$ modulo $2^{64}$. The converse can fail. For the first
+row we sort the keys, compare all neighbours within distance ten,
+and include the wrap across zero. For the second row every even
+endpoint is divisible by eight. Store the odd residues congruent to
+$\pm1\bmod8$ by linear probing with equality tests, and query both
+offsets $\pm7$ for every even value. Zero is a valid even key and
+can never be an odd one. A second pass recovers every preimage of
+each matched key, explicitly including zero. Test the Cartesian
+products in arbitrary precision. This discards 331 false positives
+in the first row and two in the second. Repeated keys need no
+uniqueness assumption.
+
+For the third row we sort the odd keys. For each offset a monotone
+pointer locates its possible partner, including the wrap. A second
+method visits every directed difference in the circular window of
+width $2^{38}$ and tests for a single set bit. For the odd-part
+test of Computation~\ref{dy}, enumerate the $16\,271$ odd cube-full
+numbers up to $2^{41}$, take both positive neighbours in range,
+strip powers of two and test membership in the same set.
+One endpoint of a consecutive pair must be odd, proving coverage.
+
+\paragraph{Independent checks.}
+A second implementation reverses the loops over $v,w$ and scans
+the sorted circular list forward for gaps through ten. For gap
+seven it assigns each eligible odd key to its unique possible even
+partner modulo $2^{64}$, tags the sign in the low bits, and sorts
+four disjoint buckets. The recovered pairs including spurious matches
+agree in both ranges. These checks share the parametrization and
+the Python numerical stack. They are reproducible computations,
+without a proof assistant certificate for the exhaustive searches.
+
+\paragraph{Replication.}
+Use Python 3.12.7, NumPy 1.26.4 and Numba 0.60.0 with assertions
+enabled. From the archive root run the following scripts in order.
+\begin{verbatim}
+python src/gap_bounds.py
+python src/small_gaps.py
+python src/gap_referee.py all
+python src/dyadic_gaps.py
+python src/dyadic_replay.py
+python src/ordered_full.py 2199023255552
+\end{verbatim}
+The primary scans took about 49, 624 and 39 seconds respectively on
+the test machine. The largest primary arrays totalled 4.49 GB.
+The independent bucket sort uses a 6.8 GB buffer. The small tests
+compare against a heap merge of cubic sequences. The JSON files contain
+the ranges, counts and exact matched integers. For the analytic constants
+the code encloses square roots by integer squaring, uses
+$\sqrt[3]2<1.259922$, and reduces logarithms to $1\le x\le2$.
+Writing $z=(x-1)/(x+1)$, the tail after degree 41 of
+$2\sum_{j\ge0} z^{2j+1}/(2j+1)$ is at most
+$2z^{43}/(43(1-z^2))$.
+
+\paragraph{Scope of formal checking.}
+The accompanying \texttt{GapLift.lean} uses the FormalConjectures
+definition \texttt{Nat.Full}. It verifies the lift at distance one
+and the implication from two explicit arguments, a mixed height
+bound and a finite exclusion. Those arguments, the general spectral
+inputs and the full searches are outside that Lean proof. The separate file
+\texttt{Rigidity.lean} checks the numerical fibre counts, the normalized
+degree-eight polynomial identity, and the real-root contradiction from
+the two coefficient equations. It does not formalize the geometry.
+This work
+makes no unconditional claim of resolving problem 366.
+
+\begin{thebibliography}{9}\small
+\bibitem{An} X. An, \href{https://github.com/dawncx0825/JSP000302-Erdos366/blob/8f76fe9ea60687d07f1788cf11fd544d833c522a/paper/Erdos-366.tex}{Manuscript on Erd\H os problem 366}, GitHub, revision 8f76fe9, 2026.
+\bibitem{E} T. F. Bloom, \href{https://www.erdosproblems.com/366}{Erd\H os Problems, no.~366}. See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/366.lean}{FormalConjectures variant}.
+\bibitem{G} G-tech702, \href{https://github.com/G-tech702/cubefull-consecutive/blob/f2ff7ae7e55d84cf71a18565518ca9f57c7fe5d5/README.md\#L124-L138}{Cube-full consecutive integers, small gaps table}, GitHub, revision f2ff7ae.
+\bibitem{H} K. Z.-U. Hotta, \href{https://hexagonmath.org/pdf/2612.02415v1}{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}, Hexagon 2612.02415v1, 2026, \S\S8--9.
+\bibitem{J} \href{https://hexagonmath.org/pdf/2612.02830v1}{Explicit gaps between cube-full and powerful integers}, Hexagon 2612.02830v1, 16 December 2026, pp.~1--5, 8--15.
+\bibitem{KM} L. J. P. Kilford and K. McMurdy, \href{https://arxiv.org/pdf/1110.6801\#page=3}{Slopes of the $U_7$ operator acting on a space of overconvergent modular forms}, arXiv:1110.6801, p.~3.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L16272}{Absolute spectral height inequalities on the projective line}, preprint, 14 December 2026, \S10.
+\end{thebibliography}
+\end{document}

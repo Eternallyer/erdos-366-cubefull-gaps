@@ -1,0 +1,35 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.7",
+  "numba": "0.60.0",
+  "numpy": "1.26.4",
+  "adjacent": {
+    "odd_count": 16271,
+    "pairs": [
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "test": {
+    "bits": 41,
+    "cap": 38,
+    "odd_count": 16271,
+    "main_bytes": 188600,
+    "raw": [],
+    "lifts": {},
+    "hits": []
+  },
+  "main": {
+    "bits": 80,
+    "cap": 38,
+    "odd_count": 143693214,
+    "main_bytes": 1204999632,
+    "raw": [],
+    "lifts": {},
+    "hits": []
+  },
+  "wall_s": 39.369994399999996,
+  "cpu_s": 39.34375
+}

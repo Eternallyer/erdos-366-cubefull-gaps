@@ -1,0 +1,11 @@
+{
+  "limit": 2199023255552,
+  "last": 2199023255552,
+  "count": 53914,
+  "pairs": [],
+  "sha256": "6854c0118cc2bc03710aa12cb6c154029d31620c1bb3a261743cf217917e1bba",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu_s": 0.15625,
+  "wall_s": 0.21422660000098404
+}

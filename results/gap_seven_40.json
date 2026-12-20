@@ -1,0 +1,25 @@
+{
+  "bits": 40,
+  "bases": 1528,
+  "total": 42494,
+  "seven": true,
+  "python": "3.12.7",
+  "numpy": "1.26.4",
+  "numba": "0.60.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "odd_keys": 6507,
+  "distinct": 6507,
+  "even": 29643,
+  "table_bits": 15,
+  "main_bytes": 311040,
+  "pairs": [
+    [
+      1,
+      8
+    ]
+  ],
+  "residue_pairs": 1,
+  "collisions": [],
+  "seconds": 0.27537179999853834,
+  "cpu_s": 0.28125
+}

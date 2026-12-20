@@ -1,0 +1,4 @@
+'Rigidity366.no_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity366.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity366.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity366.pole_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
